@@ -1,0 +1,22 @@
+# Core UI & Cloud APIs (conflict-free, lightweight)
+gradio>=4.44.0,<6.0.0
+google-genai>=1.0.0
+requests>=2.31.0
+
+# Automated Video Editing & Audio Analysis
+auto-editor>=24.0.0
+scenedetect[opencv]>=0.6.4
+librosa>=0.10.2
+mediapipe>=0.10.14
+opencv-python-headless>=4.9.0
+yt-dlp>=2024.10.0
+
+# Lightweight Programmatic Vector Graphics (NO TeXLive!)
+manim>=0.18.1
+vtracer>=0.6.11
+
+# Background Removal & Headless Chromium Rendering
+rembg[cpu]>=2.0.59
+onnxruntime>=1.18.0
+playwright>=1.47.0
+Pillow>=10.3.0
