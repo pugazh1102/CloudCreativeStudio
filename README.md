@@ -79,10 +79,10 @@ CloudCreativeStudio/
 3. Select **Runtime → Change runtime type → T4 GPU**.
 4. In Cell 1, replace `REPO_URL` with your GitHub repo URL.
 5. (Recommended) Add your free-tier keys in **Colab Secrets** (key icon in sidebar):
-   - `GEMINI_API_KEY` (Google AI Studio free tier)
-   - `GROQ_API_KEY` (Groq free tier — also powers ultra-fast Whisper API captions!)
-   - `OPENROUTER_API_KEY` (OpenRouter `:free` models)
-   - `HF_TOKEN` *(optional)* for HuggingFace Inference image generation
+   - `GEMINI_API_KEY` (Google AI Studio — `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite`, plus live auto-discovery)
+   - `GROQ_API_KEY` (Groq — `openai/gpt-oss-120b`, `qwen/qwen3.8-27b`, `openai/gpt-oss-20b`, plus fast Whisper API captions)
+   - `OPENROUTER_API_KEY` (OpenRouter — `openrouter/free`, Nemotron 3 Ultra/Lightning/Nano, Gemma 4 31B, Laguna XS 2.1, Flint 1.1, plus live `:free` discovery)
+   - `HF_TOKEN` *(optional)* for HuggingFace Inference Router LLMs & image generation
 6. Run Cells 1 → 2 → 3 and open the printed `gradio.live` URL.
 
 ## Quick Start (Kaggle Notebooks)

@@ -128,6 +128,51 @@ class SmokeTests(unittest.TestCase):
         self.assertIn("remotion", pkg["dependencies"])
         self.assertIn("@remotion/cli", pkg["dependencies"])
 
+    def test_llm_router_2026_models_and_discovery(self) -> None:
+        import os
+        from unittest.mock import patch
+        from core.llm_client import (
+            GEMINI_MODELS,
+            GROQ_MODELS,
+            LLMRouter,
+            OPENROUTER_MODELS,
+            _is_gemini_v3_or_newer,
+            _is_model_unavailable,
+            available_providers,
+        )
+
+        # No retired defaults left
+        self.assertNotIn("gemini-2.5-flash", GEMINI_MODELS)
+        self.assertNotIn("gemini-2.0-flash", GEMINI_MODELS)
+        self.assertIn("gemini-3.8-flash", GEMINI_MODELS)
+        self.assertIn("gemini-3.5-flash-lite", GEMINI_MODELS)
+        self.assertIn("openai/gpt-oss-120b", GROQ_MODELS)
+        self.assertIn("openrouter/free", OPENROUTER_MODELS)
+
+        self.assertTrue(_is_gemini_v3_or_newer("gemini-3.8-flash"))
+        self.assertTrue(_is_gemini_v3_or_newer("gemini-3.5-flash-lite"))
+        self.assertFalse(_is_gemini_v3_or_newer("gemini-2.5-flash"))
+        self.assertTrue(_is_model_unavailable("404 NOT_FOUND: no longer available"))
+
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key", "HF_TOKEN": "hf-test"}, clear=False):
+            self.assertIn("huggingface", available_providers())
+            router = LLMRouter(preferred_provider="gemini")
+            seen = []
+
+            def fake_invoke(provider, model, *args, **kwargs):
+                seen.append((provider, model))
+                if model != "gemini-9.0-flash":
+                    raise RuntimeError("404 NOT_FOUND: This model is no longer available.")
+                return "recovered-ok"
+
+            with (
+                patch.object(router, "_invoke", side_effect=fake_invoke),
+                patch("core.llm_client._discover_gemini_models", return_value=["gemini-9.0-flash"]),
+            ):
+                out = router.generate_text("hello", retries_per_model=2)
+                self.assertEqual(out, "recovered-ok")
+                self.assertIn(("gemini", "gemini-9.0-flash"), seen)
+
 
 if __name__ == "__main__":
     unittest.main()
